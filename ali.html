@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>بوابة الألعاب والبرامج</title>
+  <style>
+    :root {
+      --bg: #07090f;
+      --card-bg: rgba(15, 21, 38, 0.88);
+      --border: rgba(255, 255, 255, 0.14);
+      --accent-cyan: #00f5ff;
+      --btn-bg: #061822;
+      --btn-border: #00e5c3;
+      --btn-glow: rgba(0, 229, 195, 0.35);
+      --text: #f8fafc;
+      --text-dim: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      background-image:
+        linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),
+        url('https://i.postimg.cc/FRPwSVJC/1797372965477.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text);
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+      background: var(--card-bg);
+      padding: 20px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+    }
+
+    header h1 {
+      color: #fff;
+      font-size: 1.8rem;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    #search {
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card-bg);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    #search:focus {
+      border-color: var(--accent-cyan);
+    }
+
+    .filters {
+      display: flex;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      flex: 1;
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(15, 21, 38, 0.8);
+      color: var(--text-dim);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-weight: bold;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-cyan);
+      color: #000;
+      border-color: var(--accent-cyan);
+    }
+
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--accent-cyan);
+      transform: translateY(-2px);
+    }
+
+    .card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: bold;
+      word-break: break-word;
+    }
+
+    .download-btn {
+      background-color: var(--btn-bg);
+      color: #e6fffb;
+      border: 1.5px solid var(--btn-border);
+      box-shadow: 0 0 12px var(--btn-glow), inset 0 0 8px rgba(0, 229, 195, 0.18);
+      padding: 9px 22px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: bold;
+      flex-shrink: 0;
+      margin-right: 14px;
+      transition: all 0.2s ease;
+    }
+
+    .card:hover .download-btn {
+      background-color: #0a2836;
+      box-shadow: 0 0 18px rgba(0, 229, 195, 0.55), inset 0 0 10px rgba(0, 229, 195, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 24px;
+      background: var(--card-bg);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      color: var(--text-dim);
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="wrapper">
+    <header>
+      <h1>ألعاب وبرامج</h1>
+    </header>
+
+    <div class="controls">
+      <input type="text" id="search" placeholder="ابحث باسم اللعبة أو البرنامج...">
+      <div class="filters">
+        <button type="button" class="filter-btn active" onclick="filterItems('all', this)">الكل</button>
+        <button type="button" class="filter-btn" onclick="filterItems('game', this)">الألعاب</button>
+        <button type="button" class="filter-btn" onclick="filterItems('app', this)">البرامج</button>
+      </div>
+    </div>
+
+    <div class="grid" id="grid">
+
+      
+
+      <!-- القائمة الأصلية -->
+      <a href="https://www.mediafire.com/file/5pi7a28whf6psc9/GTA_san_andreas/file?action=check" class="card game" target="_blank">
+        <span class="card-title">لعبة GTA san andreas</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://gofile.io/d/p1yzbmQ6" class="card app" target="_blank">
+        <span class="card-title">برنامج دراما لايف الكود هو 232425 تحطونه بالخانة الاولى</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.gtv.player" class="card app" target="_blank">
+        <span class="card-title">مشغل برنامج جنرال tv</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://gofile.io/d/pPWxyzv0" class="card app" target="_blank">
+        <span class="card-title">برنامج جنرال tv لمشاهدة كرة القدم</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://gofile.io/d/tXEIaECD" class="card app" target="_blank">
+        <span class="card-title">برنامج مسلسلات وافلام</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://gofile.io/d/k8xNaQAx" class="card app" target="_blank">
+        <span class="card-title">مشغل ياسين tv</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://gofile.io/d/k8xNaQAx" class="card app" target="_blank">
+        <span class="card-title">برنامج ياسين تيفي</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.dv.adm" class="card app" target="_blank">
+        <span class="card-title">برنامج يحمل الملفات بسرعة</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://www.mediafire.com/file/mzz3izu08y5t7uu/CapCut.apk/file" class="card app" target="_blank">
+        <span class="card-title">كاب كات برو</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://www.mediafire.com/file/3hay6f8xeqw63n9/DLS+27.apk/file" class="card game" target="_blank">
+        <span class="card-title">لعبة dls 2027 مهكرة</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://play.google.com/store/apps/details?id=com.overwolf.mcpedl" class="card app" target="_blank">
+        <span class="card-title">برنامج مودات ماين كرافت</span>
+        <span class="download-btn">تحميل</span>
+      </a>
+
+      <a href="https://www.mediafire.com/file/ttxgm91n11imy4u/minecraft-1.26.70.3-arm64-v8a-compressed.apk/file" class="card game" target="_blank">
+        <span class="card-title">لعبة ماين كرافت النسخة الكاملة</span>
+        <span class="download-btn">تحميل</span>
+        
+      </a>
+
+    </div>
+
+    <div class="empty-state" id="empty-state">لا توجد نتائج مطابقة</div>
+  </div>
+
+  <script>
+    let currentType = 'all';
+
+    function filterItems(type, btn) {
+      currentType = type;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const searchText = document.getElementById('search').value.trim().toLowerCase();
+      const cards = document.querySelectorAll('#grid .card');
+      let found = 0;
+
+      cards.forEach(card => {
+        const isMatchType = currentType === 'all' || card.classList.contains(currentType);
+        const title = card.querySelector('.card-title').textContent.toLowerCase();
+        const isMatchSearch = title.includes(searchText);
+
+        if (isMatchType && isMatchSearch) {
+          card.style.display = 'flex';
+          found++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+
+      document.getElementById('empty-state').style.display = found === 0 ? 'block' : 'none';
+    }
+
+    document.getElementById('search').addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
+
